@@ -973,8 +973,9 @@ if (enc.IsOK()) {
     }
 }
 
-// ?섎룞 IV 吏??uint8_t iv[16];
-RAND_bytes(iv, 16);  // ?먮뒗 mbedtls_ctr_drbg_random
+// 수동 IV 지정
+uint8_t iv[16];
+psa_generate_random(iv, 16);   // Mbed TLS 4.x 는 PSA Crypto 가 난수를 담당합니다
 auto enc2 = cipher.Encrypt(plaintext.data(), plaintext.size(), iv);
 auto dec2 = cipher.Decrypt(enc2.Value().data(), enc2.Value().size(), iv);
 ```

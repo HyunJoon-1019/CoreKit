@@ -11,7 +11,7 @@
 ```
 공개 헤더   59개   5,253줄
 구현부      54개  22,080줄      ← 비공개
-검증 테스트 28종   3,248줄
+검증 테스트 27종   3,194줄      ← 케이스 174개, 전부 통과
 ```
 
 ---
@@ -83,6 +83,15 @@ GoogleTest 기반으로 모듈별 테스트를 두었습니다. 네트워크 모
 | 유틸 | `ResultTest` · `CircuitBreakerTest` · `AES256Test` · `JsonUtilTest` · `StringUtilTest` |
 | 시스템 | `SystemTest` · `SystemMonitorTest` · `ProcessManagerTest` · `NetStatTest` · `CrashDumpTest` |
 | 설정 · 메트릭 | `ConfigLoggerTest` · `MetricsCollectorTest` |
+
+현재 상태는 **33개 스위트 174개 케이스 전부 통과**입니다. 외부 네트워크에 의존하는 5개(httpbin 왕복, 존재하지 않는 호스트 접속)는 결과가 환경에 좌우되므로 기본 비활성입니다.
+
+```
+[==========] 174 tests from 33 test suites ran. (9700 ms total)
+[  PASSED  ] 174 tests.
+```
+
+Debug 빌드는 AddressSanitizer(`/fsanitize=address`) 를 켠 상태로도 같은 174개가 통과하며, 보고되는 메모리 오류는 없습니다. 재현되지 않는 힙 손상을 쫓을 때 유용했던 설정은 [Build Guide](docs/Build_Guide.md#빌드-문제-해결) 에 적어 두었습니다.
 
 테스트 소스: [`verification/`](verification/)
 

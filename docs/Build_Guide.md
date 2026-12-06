@@ -393,6 +393,42 @@ ThirdParty/macos_intel/ ← Intel Mac
 ThirdParty/linux/     ← Linux
 ```
 
+### Mbed TLS 헤더와 라이브러리가 서로 다른 빌드에서 온 경우
+
+CoreKit 은 **Mbed TLS 4.1.0** 을 전제로 합니다. 4.x 에서 대칭키·난수·RSA 는 PSA
+Crypto API 로 옮겨졌고, 레거시 `mbedtls_aes_*` / `mbedtls_ctr_drbg_*` / `mbedtls_rsa_*`
+모듈은 설정으로 끄는 것이 아니라 아예 제거됐습니다.
+
+이 조합이 어긋나면 **빌드와 링크는 통과하지만 실행 중에 힙이 손상됩니다.** 구조체
+크기가 헤더와 라이브러리에서 달라지므로 `mbedtls_*_init()` 이 호출부가 확보한 범위
+밖을 덮어쓰기 때문입니다. 깨진 지점과 터지는 지점이 멀어서, 엉뚱한 할당에서
+죽거나 디버거를 붙이면 재현되지 않는 형태로 나타납니다.
+
+교체한 뒤에는 짝이 맞는지 먼저 확인하세요.
+
+```cpp
+#include <mbedtls/x509_crt.h>
+#include <mbedtls/pk.h>
+
+static_assert(sizeof(mbedtls_x509_crt)   == 1296, "Mbed TLS 헤더/라이브러리 불일치");
+static_assert(sizeof(mbedtls_pk_context) ==  568, "Mbed TLS 헤더/라이브러리 불일치");
+```
+
+744 / 16 이 나오면 3.x 구조의 헤더가 섞인 것입니다. 헤더와 라이브러리는 **한 빌드
+산출물에서 함께** 가져와 통째로 교체해야 합니다.
+
+재현되지 않는 메모리 오류를 쫓을 때는 AddressSanitizer 빌드가 가장 빠릅니다.
+
+```powershell
+cmake -S . -B build_asan -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON `
+  "-DCMAKE_CXX_FLAGS_DEBUG=/MDd /Zi /Ob0 /Od /fsanitize=address" `
+  "-DCMAKE_EXE_LINKER_FLAGS=/INCREMENTAL:NO /DEBUG"
+cmake --build build_asan --config Debug --parallel
+```
+
+실행 시 `clang_rt.asan_dynamic-x86_64.dll` 이 PATH 에 있어야 합니다. MSVC 설치
+경로의 `VC\Tools\MSVC\<버전>\bin\Hostx64\x64` 에 들어 있습니다.
+
 ### Windows 링크 오류: "unresolved external symbol __imp_..."
 
 시스템 라이브러리가 빠진 경우입니다. 다음을 링커 추가 종속성에 추가합니다:

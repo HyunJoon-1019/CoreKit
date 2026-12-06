@@ -128,7 +128,7 @@ CoreKit/
 | 紐⑤뱢 | ?ㅻ뜑 | 二쇱슂 湲곕뒫 |
 |------|------|-----------|
 | **EventBus** | `Utils/EventBus.h` | ????덉쟾 Pub-Sub, `Subscribe<T>` / `Publish<T>` / `Unsubscribe<T>` |
-| **AES256Cipher** | `Utils/AES256Cipher.h` | AES-256-CBC, AutoIV, PKCS#7 ?⑤뵫, mbedTLS 湲곕컲 |
+| **AES256Cipher** | `Utils/AES256Cipher.h` | AES-256-CBC, AutoIV, PKCS#7 패딩, Mbed TLS PSA Crypto 기반 |
 | **JsonUtil** | `Utils/JsonUtil.h` | JSON ?뚯떛쨌吏곷젹?? 以묒꺽 寃쎈줈 ?묎렐(`GetNestedString`), ?먮윭 硫붿떆吏 異붿텧 |
 | **StringUtil** | `Utils/StringUtil.h` | UTF-8?봚ide 蹂?? Split쨌Trim쨌ToLower쨌ToUpper |
 
@@ -143,7 +143,7 @@ CoreKit/
 ## ?몃? ?섏〈??
 | ?쇱씠釉뚮윭由?| 踰꾩쟾 | ?⑸룄 |
 |-----------|------|------|
-| **mbedTLS** | 3.x | TLS쨌DTLS쨌AES-256쨌SHA-1쨌Base64쨌CSPRNG |
+| **Mbed TLS** | 4.1.0 | TLS · DTLS · AES-256 · SHA-1 · SHA-256 · Base64 · CSPRNG (PSA Crypto API) |
 | **libcurl** | 8.x | HTTP(S)쨌FTP쨌SFTP (?뺤쟻 留곹겕) |
 | **libssh2** | 1.x | SFTP SSH ?꾩넚 怨꾩링 |
 | **nlohmann/json** | 3.x | JSON ?뚯떛쨌吏곷젹??(?ㅻ뜑 ?꾩슜) |
