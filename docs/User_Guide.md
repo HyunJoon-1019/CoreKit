@@ -1344,7 +1344,8 @@ server.SetOnMailReceived([](const MailMessage& msg) {
     std::cout << "Body: " << msg.body << "\n";
 });
 
-server.Listen(25);  // ?ы듃 25?먯꽌 硫붿씪 ?섏떊 ?湲?```
+server.Listen(25);  // 포편 25에서 메일 수신 대기
+```
 
 ### POP3 ?쒕쾭 (硫붿씪 ?쎄린 ?쒓났)
 
